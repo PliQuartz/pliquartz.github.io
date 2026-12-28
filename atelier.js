@@ -1,4 +1,4 @@
-/* PliQuartz. Les quatre aperçus utilisent les exemples fournis dans chaque version. */
+/* PliQuartz. Les aperçus utilisent les exemples fournis dans chaque version. */
 (() => {
   "use strict";
   const $ = s => document.querySelector(s);
@@ -9,6 +9,28 @@
   const points = [[[-0.433883739118,0],[0,0],[0.270522086532,0.339223966973],[0.173973871675,0.762229334881],[-0.216941869559,0.950484433951],[-0.607857610793,0.762229334881],[-0.70440582565,0.339223966973]],[[-0.473868662473,0],[-0.04042181541,-0.019466120347],[0.165871260129,0.207995981361],[0.146405139782,0.641442828424],[-0.204614178747,0.896473291487],[-0.613470064238,0.769267128898],[-0.728899125536,0.351019318529]],[[-0.623489801859,0],[-0.200484433951,-0.096548214857],[0.138739533022,0.173973871675],[0.138739533022,0.607857610793],[-0.200484433951,0.878379697325],[-0.623489801859,0.781831482468],[-0.811744900929,0.390915741234]]];
   const couleur="var(--touche)", blanc="var(--creme)", encre="var(--panneau)";
   const refs = {
+    boite:{
+      nom:"Fond de boîte", depot:"fond-de-boite", version:"1.0.0",
+      titre:()=>t("Fond de <em>boîte</em>","<em>Fond de boîte</em>"),
+      sujet:()=>t("Mosaïque","Mosaic planner"),
+      question:()=>t("Deux rangs sont collés. Il reste 31 pièces pour 32 cases. Un carré vert de plus suffit-il pour terminer la tulipe ?","Two rows are in place. You have 31 tiles left for 32 spaces. Is one more green tile enough to finish the tulip?"),
+      action:()=>t("Ouvrir l’atelier","Open the workshop"),
+      acces:()=>"",
+      complement:()=>t("Reprendre la tulipe","Steps in English"),
+      lien:"README.md",
+      note:()=>t("Dans Exemples, choisissez La tulipe. Le point marque une pièce rouge déjà comptée parmi les trois B du pot.","French controls. Choose Exemples → La tulipe. The dotted tile is one of the three red tiles in your stock."),
+      legende:()=>t("La tulipe","The tulip"),
+      etiquette:()=>t("8 × 6 cases","8 × 6 tiles"),
+      consigne:()=>t("Étape de la mosaïque","Mosaic stage"),
+      choix:()=>[t("8 vertes","8 green"),t("9 vertes","9 green"),t("Rang 3 posé","Row 3 laid")],
+      resultat:k=>[
+        t("20 A, 3 B, 8 C. Il manque <b>1 pièce</b>.","20 A, 3 B, 8 C. You’re <b>1 tile short</b>."),
+        t("Stock exact. Au rang 3, posez <b>AABBBAAA</b>.","Enough for every space. Lay <b>AABBBAAA</b> in row 3."),
+        t("Il reste <b>15 A, 0 B, 9 C</b> pour les 24 cases.","You have <b>15 A, 0 B, 9 C</b> left for 24 spaces.")
+      ][k],
+      icone:'<rect x="4" y="6" width="17" height="17" rx="2"/><rect x="4" y="27" width="17" height="17" rx="2"/><rect x="25" y="27" width="17" height="17" rx="2"/><path d="m27 8 15-5 5 15-15 5z"/><circle cx="12.5" cy="35.5" r="3" fill="currentColor"/>',
+      rendu:tulipe
+    },
     poses:{
       nom:"Les 28 poses", depot:"les-28-poses", version:"1.0.0",
       titre:()=>t("Les <em>28</em> poses","<em>28</em> frames"),
@@ -97,6 +119,41 @@
   }
   function texte(x,y,s,r=20,c=blanc,ancre="middle",gras=600){
     return '<text x="'+x+'" y="'+y+'" text-anchor="'+ancre+'" fill="'+c+'" font-size="'+r+'" font-weight="'+gras+'">'+s+'</text>';
+  }
+  // La tulipe de la version 1.0.0. Les deux premiers rangs sont déjà collés.
+  const rangs=["AABAABAA","AABBBBAA","AABBBAAA","AAACCACA","ACACCACA","AACCAAAA"];
+  function tulipe(k){
+    const col={A:"#ffe9b6",B:"#db452c",C:"#2a715b"};
+    const pots=[[20,3,8],[20,3,9],[15,0,9]][k];
+    const fixes=k===2?3:2;
+    const carre=(x,y,z,ton,bord="",r=3)=>'<rect x="'+x+'" y="'+y+'" width="'+z+'" height="'+z+'" rx="'+r+'" fill="'+ton+'" '+bord+'/>';
+    let s="";
+    for(let j=0;j<6;j++){
+      const y=35+j*44;
+      if(j<fixes)s+='<path d="M5 '+(y+19)+'l7 7 13-15" fill="none" stroke="'+blanc+'" stroke-width="4" stroke-linecap="round"/>';
+      if(j===fixes)s+='<path d="M3 '+(y+20)+'h21m-10-10 10 10-10 10" stroke="'+couleur+'" stroke-width="4" fill="none" stroke-linejoin="round"/>';
+      for(let i=0;i<8;i++){
+        const x=36+i*44,c=rangs[j][i],repere=j===2&&i===2&&k<2;
+        const pose=j<fixes, libre=!pose&&!repere&&k===0;
+        s+='<g data-case="'+(j*8+i)+'">';
+        if(libre)s+=carre(x,y,39,"#ffffff0d",'stroke="#f8f4dd88" stroke-width="1.8" stroke-dasharray="5 4"');
+        else{
+          s+=carre(x,y,39,col[c],'stroke="#ffffef80" stroke-width="1"');
+          if(!pose||c!=="A")s+=texte(x+19.5,y+27,c,22,c==="A"?"#102725":"#fffef7","middle",750);
+          if(repere)s+=rond(x+32,y+6,6,"#142121",blanc,2);
+        }
+        s+='</g>';
+      }
+    }
+    s+=trait(35,32+fixes*44,384,32+fixes*44,couleur,2.6,'stroke-dasharray="7 5"');
+    s+=texte(455,71,t("En pot","Stock"),21,blanc);
+    for(let i=0;i<3;i++){
+      const c="ABC"[i],y=94+58*i;
+      s+=carre(410,y,38,col[c],'stroke="#ffffff70" stroke-width="1"');
+      s+=texte(429,y+27,c,21,c==="A"?"#102725":"#fffef7");
+      s+=texte(505,y+29,pots[i],28,i===2?couleur:blanc,"end");
+    }
+    return s;
   }
   function plaque(k){
     // mesures.csv, loi cam, pas 1800, 1900 et 2000. L’axe y du fichier pointe vers le haut.
@@ -221,7 +278,7 @@
     const chaine=h.split("/");
     const anglais=chaine[0]==="en";
     const cle=chaine[anglais?1:0];
-    const suivante=Object.hasOwn(refs,cle)?cle:"poses";
+    const suivante=Object.hasOwn(refs,cle)?cle:($("[data-page=boite]")?"boite":"poses");
     if(page!==suivante)etat=0;
     en=anglais;
     page=suivante;
@@ -259,7 +316,7 @@
     $("#archive").href=github+"/releases/download/v"+r.version+"/"+r.depot+"-"+r.version+".zip";
     $("#archive").setAttribute("aria-label",t("Télécharger le ZIP de ","Download ZIP for ")+r.nom+" "+r.version);
     $(".condition").textContent=r.note();
-    $("#lire").href=page==="poses"?demo+r.lien:github+"/blob/v"+r.version+"/"+r.lien+(page==="rattrape"&&en?"#english":"");
+    $("#lire").href=page==="poses"?demo+r.lien:github+"/blob/v"+r.version+"/"+r.lien+(page==="rattrape"&&en?"#english":page==="boite"?t("#il-manque-une-pièce","#finish-the-tulip"):"");
     $("#lire").textContent=r.complement();
     $("#sources").href=github;
     $("#retour").href=github+"/issues";

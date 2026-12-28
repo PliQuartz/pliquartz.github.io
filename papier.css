@@ -18,19 +18,22 @@ header a{min-height:44px;text-decoration:none}
 .externe span,.ouvrir span+span{font-family:Arial,sans-serif;font-size:1.15em}
 #langues a{font-size:.91rem;min-width:42px;justify-content:center;font-weight:600}
 #langues [aria-current]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
-.index{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--trait)}
-.index a{gap:clamp(9px,1.2vw,20px);position:relative;padding:22px 0;text-decoration:none}
-.index a+a{padding-left:clamp(10px,2vw,36px)}
+.index{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-bottom:1px solid var(--trait)}
+.index a{gap:clamp(8px,.9vw,14px);position:relative;padding:22px 0;text-decoration:none}
+.index a+a{padding-left:clamp(9px,1.38vw,24px)}
 .index a+a:before{content:"";height:38%;border-left:1px solid var(--trait);position:absolute;left:0}
 .index a[aria-current]:after{content:"";position:absolute;bottom:-1px;left:0;right:0;height:4px;background:var(--ton)}
-.index-art{width:50px;line-height:0;color:var(--ton)}
+.index-art{width:clamp(33px,3.6vw,48px);flex-shrink:0;line-height:0;color:var(--ton)}
 .index-art svg{width:100%}
+[data-page=boite]{--ton:#994125}
 [data-page=poses]{--ton:#026358}
 [data-page=rattrape]{--ton:#b0471e}
 [data-page=raccord]{--ton:#3c4b91}
 [data-page=echo]{--ton:#783456}
 .index b{display:block;font-size:clamp(16px,1.5vw,22px);font-weight:650;letter-spacing:-.035em}
 .index small{display:block;color:var(--sourd);font-size:15px}
+[data-actif=boite]{--panneau:#123539;--touche:#ffcc7d;--ton:#a73e1f}
+[data-actif=boite] h1{font-size:clamp(49px,5.74vw,82px)}
 [data-actif=poses]{--panneau:#034c48;--touche:#ffbe69;--ton:#026358}
 [data-actif=rattrape]{--panneau:#9d3b20;--touche:#ffe089;--ton:#a33716}
 [data-actif=raccord]{--panneau:#293965;--touche:#a3efe5;--ton:#3b4588}
@@ -86,6 +89,9 @@ footer{justify-content:space-between;gap:10px 32px;padding:22px 0 32px;border-to
  .actions{gap:10px 17px}.actions a{font-size:16px}.actions .ouvrir{padding-inline:17px;gap:13px}
  .mesure{font-size:14px}.choix button{font-size:15px}
 }
+@media(min-width:891px) and (max-width:990px){
+ .index-art{width:32px}.index a+a{padding-left:8px}.index b{font-size:15px}
+}
 @media(max-width:890px){
  body{max-width:800px}header{padding:16px 0}.signature{font-size:26px}.signature img{width:36px;height:36px}
  .activite{display:none}.index a,.index a+a{padding:18px 0}.index a+a:before{display:none}.index-art{display:none}
@@ -101,6 +107,12 @@ footer{justify-content:space-between;gap:10px 32px;padding:22px 0 32px;border-to
  .index{grid-template-columns:1fr 1fr;gap:0 10px}.index a,.index a+a{padding:8px 0;min-height:54px;gap:8px}
  .index-art{display:block;width:31px}.index b{font-size:16px}.index small{display:block;font-size:13px;line-height:1.12}
  .index a[aria-current]:after{height:3px;bottom:0}
+ .index a:first-child{grid-column:1/-1;border-bottom:1px solid var(--trait);min-height:46px}
+ .index a:first-child>span+span{display:flex;align-items:baseline;gap:12px}
+ .index a:first-child[aria-current]:after{bottom:-1px}
+ [data-actif=boite] h1{font-size:clamp(40px,11.1vw,65px)}
+ [data-actif=boite] .choix button{padding-inline:3px}
+
  .double{padding:25px 0 17px;gap:17px}h1{font-size:clamp(43px,11.6vw,67px);margin:-5px 0 -7px}
  .rubrique{font-size:11px}#version{font-size:12px}.question{font-size:17px;line-height:1.4}
  .planche{padding:15px 15px 10px}.nom-figure{font-size:11px;letter-spacing:.035em}.estampe{max-width:400px}
