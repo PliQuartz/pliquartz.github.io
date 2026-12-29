@@ -28,12 +28,11 @@
         t("Deux traits de 32 mm séparés par <b>32 mm</b> de blanc.","Two 32 mm strokes with a <b>32 mm</b> gap."),
         t("Un seul trait de <b>96 mm</b>. Les deux contours tournent dans le même sens.","One <b>96 mm</b> stroke. The two outlines run in the same direction.")
       ][k],
-      icone:'<path d="M6 40h36M13 36l5-20h12l5 20M13 16h22V9H13ZM18 9l6-6 6 6M5 24l9 1m20 0 9-1M4 30l9-1m22 0 9 1M24 9v7m0 16v4"/>',
       rendu:decoupe
     },
     boite:{
       nom:"Fond de boîte", depot:"fond-de-boite", version:"1.1.0",
-      titre:()=>t("Fond de <em>boîte</em>","<em>Fond de boîte</em>"),
+      titre:()=>"Fond de boîte",
       sujet:()=>t("Mosaïque","Mosaic planner"),
       question:()=>t("Deux rangs sont collés. Il reste 31 pièces pour 32 cases. Un carré vert de plus suffit-il pour terminer la tulipe ?","Two rows are in place. You have 31 tiles left for 32 spaces. Is one more green tile enough to finish the tulip?"),
       action:()=>t("Ouvrir l’atelier","Open the workshop"),
@@ -50,7 +49,6 @@
         t("Stock exact. Au rang 3, posez <b>AABBBAAA</b>.","Enough for every space. Lay <b>AABBBAAA</b> in row 3."),
         t("Il reste <b>15 A, 0 B, 9 C</b> pour les 24 cases.","You have <b>15 A, 0 B, 9 C</b> left for 24 spaces.")
       ][k],
-      icone:'<rect x="4" y="6" width="17" height="17" rx="2"/><rect x="4" y="27" width="17" height="17" rx="2"/><rect x="25" y="27" width="17" height="17" rx="2"/><path d="m27 8 15-5 5 15-15 5z"/><circle cx="12.5" cy="35.5" r="3" fill="currentColor"/>',
       rendu:tulipe
     },
     poses:{
@@ -68,7 +66,6 @@
       consigne:()=>t("Choisir un instant","Choose an instant"),
       choix:()=>[t("Pose 10","Frame 10"),t("Mi-temps","Halfway"),t("Pose 11","Frame 11")],
       resultat:k=>k===1?t("À 50 % du temps, AB vaut 100 et BC tombe à <b>70,77</b>.","Halfway in time, AB is 100 and BC drops to <b>70.77</b>."):t("AB et BC mesurent <b>100</b> sur cette photo.","AB and BC both measure <b>100</b> in this frame."),
-      icone:'<path d="M8 27 13 11 28 5 42 15 44 31 30 42 15 41Z M8 27 44 31 M13 11 30 42 M42 15 15 41 M28 5 15 41"/><circle cx="28" cy="5" r="3"/><circle cx="8" cy="27" r="3"/><circle cx="44" cy="31" r="3"/>',
       rendu:plaque
     },
     rattrape:{
@@ -90,12 +87,11 @@
         t("Les croquis finissent à <b>09:30</b>, juste à temps.","Sketching ends at <b>09:30</b>, just in time."),
         t("Il manque <b>1 min</b>. La visio reste à 09:30.","<b>1 min</b> short. The call stays at 09:30.")
       ][k],
-      icone:'<path d="M11 11a18 18 0 1 1-4 20M25 6v5M25 37v5M37 24h5M25 13v11l9 6M2 16h13M1 22h10M4 28h5"/><circle cx="25" cy="24" r="2"/>',
       rendu:horaire
     },
     raccord:{
       nom:"Raccord SRT", depot:"raccord-srt", version:"1.1.0",
-      titre:()=>"Raccord <em>SRT</em>",
+      titre:()=>"Raccord <strong>SRT</strong>",
       sujet:()=>t("Sous-titres","Subtitles"),
       question:()=>t("Deux sous-titres apparaissent à la même seconde. Leurs numéros changent au montage. La cloche sonne-t-elle plus longtemps ?","Two captions start at the same second. Their numbers switch after an edit. Does the bell ring any longer?"),
       action:()=>t("Suivre la cloche","Follow the bell"),
@@ -108,7 +104,6 @@
       consigne:()=>t("Comment comparer les répliques","How to match captions"),
       choix:()=>[t("Même numéro","Same number"),t("Même texte","Same text")],
       resultat:k=>k===0?t("Le panneau finit <b>600 ms</b> après la cloche. Deux textes différents.","The sign ends <b>600 ms</b> after the bell. Two different captions."):t("La cloche passe du 4 au 5. Sa durée reste de <b>1,4 s</b>.","The bell moves from cue 4 to 5. It still lasts <b>1.4 s</b>."),
-      icone:'<rect x="3" y="8" width="42" height="31" rx="4"/><path d="M4 15h40M9 26h11m4 0h15M12 32h25M10 9v6m10-6v6m9-6v6m10-6v6"/>',
       rendu:rapport
     },
     echo:{
@@ -126,8 +121,80 @@
       consigne:()=>t("Contenu de la cuve","Tank contents"),
       choix:()=>[t("9 disques","9 discs"),t("Cuve vide","Empty tank")],
       resultat:k=>k===0?t("Le pic en (20, 48) manque la source de <b>7,6 cases</b>.","The peak at (20, 48) misses by <b>7.6 cells</b>."):t("Le pic en (13, 50) est à <b>1 case</b> de la source.","The peak at (13, 50) is <b>1 cell</b> from the source."),
-      icone:'<path d="M7 28a7 7 0 0 1 0-9m6 13a13 13 0 0 0 0-17m5 22a20 20 0 0 0 0-27m6-5a27 27 0 0 1 0 37M41 16v16"/><circle cx="8" cy="24" r="2"/>',
       rendu:cuve
+    },
+    jeu:{
+      nom:"Le piège du 50/50", depot:"deux-questions", version:"1.0.0",
+      titre:()=>t("Le piège du <em>50/50</em>","The <em>50/50</em> trap"),
+      sujet:()=>t("Jeu de logique","Logic game"),
+      question:()=>t("Une seule de ces îles relie les deux ports par la terre, sans diagonale. En B4, les deux répondent « eau ». Quelle autre case les distingue ?","Only one island connects the two ports by land, with no diagonal steps. Both maps show water at B4. Which other square tells them apart?"),
+      action:()=>t("Jouer avec six cartes","Play with six maps"),
+      acces:()=>t("","#en"),
+      complement:()=>t("Jouer à deux sur papier","Two players on paper"),
+      suite:()=>t("#jouer","#play"),
+      lien:"README.md",
+      note:()=>t("Dans le jeu, une carte reste secrète. Posez deux questions pour décider si la traversée est possible. Vous pouvez adapter la seconde à la réponse.","In the game, one map stays hidden. Use two questions to decide if you can cross. You may choose the second after hearing the first answer."),
+      legende:()=>t("Deux îles","Two islands"),
+      etiquette:()=>t("Ports A1 et E1","Ports A1 and E1"),
+      consigne:()=>t("Comparer une case des deux cartes","Compare one square on both maps"),
+      choix:()=>["B4","B1","B3"],
+      resultat:k=>k===2?t("<b>Terre puis eau.</b> B3 distingue ces deux cartes. La première permet de traverser.","<b>Land, then water.</b> B3 tells these maps apart. You can cross the first one."):t("En "+(k?"B1":"B4")+", <b>de l’eau</b> sur les deux cartes. La première seule permet de traverser.","At "+(k?"B1":"B4")+", <b>water</b> on both maps. Only the first has a crossing."),
+      rendu:iles
+    },
+    aire:{
+      nom:"L’aire en commun", depot:"aire-en-commun", version:"1.0.0",
+      titre:()=>t("L’aire en commun","Pooling area estimates"),
+      sujet:()=>t("Géométrie","Geometry"),
+      question:()=>t("Quatre groupes mesurent le même triangle. Son aire vaut 10,125. Qui s’en approche en remplaçant sa mesure par la moyenne ?","Four groups measure the same triangle. Its area is 10.125. Who gets closer by swapping their estimate for the average?"),
+      action:()=>t("Déplacer les grilles","Shift the grids"),
+      acces:()=>t("","#en"),
+      complement:()=>t("Défi A4 à imprimer","Print the A4 challenge"),
+      fichier:()=>t("defi.html","challenge.html"),
+      note:()=>t("Chaque signe dans le triangle compte pour un point dans son groupe. En Q, les quatre grilles ont glissé d’un quart de pas vers la gauche.","Count one point per mark inside the triangle for its group. At Q, all four grids have moved a quarter step to the left."),
+      legende:()=>t("Quatre mesures","Four estimates"),
+      etiquette:()=>t("Aire 10,125","Area 10.125"),
+      consigne:()=>t("Position des quatre grilles","Four grid positions"),
+      choix:()=>[t("K · départ","K · start"),t("Q · ¼ de pas","Q · ¼ step")],
+      resultat:k=>k?t("15, 10, 10 et 10. Moyenne <b>11,25</b>. Seul A se rapproche.","15, 10, 10 and 10. Mean <b>11.25</b>. Only A gets closer."):t("10, 10, 10 et 6. Moyenne <b>9</b>. Seul D se rapproche.","10, 10, 10 and 6. Mean <b>9</b>. Only D gets closer."),
+      rendu:grilles
+    },
+    frappe:{
+      nom:"La quatrième frappe", depot:"la-quatrieme-frappe", version:"1.0.0",
+      titre:()=>t("La quatrième frappe","The fourth hit"),
+      sujet:()=>t("Rythme","Rhythm"),
+      question:()=>t("Chaque anneau doit entourer un point plein. Et si l’on en ajoute un au pas 13 ?","Each ring must surround a solid dot. What if you add one at step 13?"),
+      action:()=>t("Essayer les 24 paires","Try all 24 pairs"),
+      acces:()=>t("","#en"),
+      complement:()=>t("Découper les bandes A4","Cut out the A4 strips"),
+      fichier:()=>t("feuille.svg","sheet.svg"),
+      note:()=>t("Sur la paire 04, les points pleins sont les frappes. Le zéro est en haut. Tournez dans le sens des aiguilles d’une montre. Le son est facultatif.","Solid dots are hits on pair 04. Count clockwise from zero at the top. Sound is optional in the full experiment."),
+      legende:()=>t("Paire 04","Pair 04"),
+      etiquette:()=>t("Départ 8","Start at 8"),
+      consigne:()=>t("Nombre de trous sur la paire 04","Number of holes on pair 04"),
+      choix:()=>[t("3 trous","3 holes"),t("4 trous","4 holes")],
+      resultat:k=>k?t("Au pas 13, <b>B seul</b> a une frappe. Le cercle vide de A casse la série.","At step 13, <b>only B</b> has a hit. The empty ring breaks the run on A."):t("Trois trous, trois frappes sur <b>A et B</b> aux pas 8, 10 et 11.","Three holes, three hits on <b>A and B</b> at steps 8, 10 and 11."),
+      rendu:disques
+    },
+    lectures:{
+      nom:"Deux lectures", depot:"deux-lectures", version:"1.0.0",
+      titre:()=>t("Deux lectures","Read it twice"),
+      sujet:()=>t("Données · PNG","Data · PNG"),
+      question:()=>t("Les deux pixels du milieu diffèrent d’une unité sur 65 536 niveaux de gris. Lesquels atteignent le seuil choisi ?","The middle pixels are one unit apart on a scale of 65,536 grays. Which ones reach your threshold?"),
+      action:()=>t("Tester l’arrondi","Test the rounding"),
+      acces:()=>t("#png","#en-png"),
+      complement:()=>t("Autre essai · YAML","Also try YAML"),
+      fichier:()=>t("","#en"),
+      note:()=>t("Comparez ensuite les valeurs exactes au résultat d’une lecture sur 8 bits. Les exemples et les tests Python et Node.js sont fournis.","Compare the original values with the result of an 8-bit read. The examples and the Python and Node.js tests are included."),
+      legende:()=>t("Pixel du milieu","Middle pixel"),
+      etiquette:()=>t("Gris 16 bits","16-bit gray"),
+      consigne:()=>t("Niveau de gris minimal","Minimum gray value"),
+      choix:()=>["1023","1024","1025"],
+      resultat:k=>[
+        t("N vaut 1023, S vaut 1024. <b>Les deux</b> atteignent le seuil.","N is 1023, S is 1024. <b>Both</b> reach the threshold."),
+        t("N vaut 1023, S vaut 1024. <b>S seul</b> atteint le seuil.","N is 1023, S is 1024. <b>Only S</b> reaches the threshold."),
+        t("N vaut 1023, S vaut 1024. <b>Aucun</b> n’atteint le seuil.","N is 1023, S is 1024. <b>Neither</b> reaches the threshold.")
+      ][k],
+      rendu:seuil
     }
   };
 
@@ -297,6 +364,122 @@
     return s;
   }
 
+  // Cartes 1 et 2. Les quatre côtés d'une case sont ses seules sorties.
+  const ilots=[
+    ["#.###","###..","####.","...##","###.#"],
+    ["#..##","###..","#.###","..###","###.."]
+  ];
+  function iles(k){
+    const ligne=[3,0,2][k], cote=42;
+    let g="";
+    ilots.forEach((carte,no)=>{
+      const x=35+no*268, y=48;
+      g+='<g data-ile="'+(no+1)+'" transform="translate('+x+' '+y+')">';
+      for(let i=0;i<5;i++){
+        g+=texte(cote*i+21,-9,"ABCDE"[i],22,i===1?couleur:blanc);
+        g+=texte(-20,cote*i+29,i+1,22,i===ligne?couleur:blanc);
+      }
+      g+='<rect width="210" height="210" fill="#afe0df"/>';
+      carte.forEach((rang,j)=>[...rang].forEach((c,i)=>{
+        const u=cote*i,v=cote*j,terre=c==="#";
+        g+='<g data-case="'+"ABCDE"[i]+(j+1)+'" data-sol="'+Number(terre)+'" transform="translate('+u+' '+v+')">';
+        if(terre){
+          g+='<rect width="42" height="42" fill="#ffe6a0"/>';
+          if(j===0&&(i===0||i===4))g+=rond(21,21,10,"#102e31","#fffdf6",3);
+          else if((i+j+no)%3===1)g+='<path d="M12 24l-3-5m10 4v-9m7 10 4-6" stroke="#b27b25" stroke-linecap="round" stroke-width="2.5"/>';
+        }else{
+          g+='<path d="M10 22q3-8 6 0t6 0 6 0 4 0" stroke="#176673" stroke-width="3" stroke-linecap="round" fill="none"/>';
+        }
+        g+='</g>';
+      }));
+      for(let i=1;i<5;i++){
+        g+=trait(cote*i,0,cote*i,210,"#152a2e",1,'opacity=".32"')+trait(0,cote*i,210,cote*i,"#152a2e",1,'opacity=".32"');
+      }
+      g+=rond(63,ligne*cote+21,16,"none","#fff",9)+rond(63,ligne*cote+21,16,"none","#bd330f",5);
+      if(!no){
+        // Depuis le port de gauche, le chemin passe par B2 puis C2.
+        g+='<path d="M21 21V63H105V21H189" fill="none" stroke="#132e30" stroke-width="4" stroke-dasharray="4 6" stroke-linecap="round"/>';
+      }
+      g+=texte(105,257,no===0?t("1 · Passage","1 · Crossing"):t("2 · Impasse","2 · Blocked"),23,blanc);
+      g+='</g>';
+    });
+    return g;
+  }
+
+  // K et Q. Coordonnées en huitièmes de pas. Aucun point sur le bord ici.
+  function grilles(k){
+    let g="",recap="",n=[0,0,0,0];
+    function repere(i,x,y,s,attr=""){
+      const c=["#ffde82","#d4efec","#ffa280","#c2e4a9"][i];
+      return '<g transform="translate('+x+' '+y+') scale('+s+')" fill="'+c+'" stroke="'+c+'" '+attr+'>'+
+        ['<circle r="5.8"/>','<path d="M0-8 8 0 0 8-8 0Z" fill="none" stroke-width="3"/>',
+         '<path d="M0-8 8 6H-8Z"/>','<path d="M-8 0H8M0-8V8" stroke-width="4"/>'][i]+'</g>';
+    }
+    const u=7.1,x=42,y=296;
+    g+='<path d="M'+xy(x,y)+'v-'+(36*u)+'l'+xy(36*u,36*u)+'Z" fill="#19545a" stroke="#fffaf0" stroke-width="3"/>';
+    for(let j=-1;j<=9;j++)for(let i=-1;i<=9;i++){
+      const a=3+4*i-2*k,b=2+4*j,t=(i&1)+2*(j&1);
+      const dedans=a>0&&b>0&&a+b<36;
+      if(dedans)n[t]++;
+      g+=repere(t, x+u*a,y-u*b,.94,'data-groupe="'+t+'" data-compte="'+Number(dedans)+'" opacity="'+(dedans?1:.25)+'"');
+    }
+    g+=trait(342,32,342,301,"#a9c9c4",1);
+    for(let i=0;i<4;i++){
+      const cy=65+i*66;
+      recap+=repere(i,379,cy,1.45)+texte(418,cy+10,"ABCD"[i],29)+texte(501,cy+11,n[i],34,couleur,"end");
+    }
+    return g+recap;
+  }
+
+  // Boucles de la paire 04, lues en tournant vers la droite depuis le zéro.
+  const boucles=["110001001111001110110000","100110001111011001110000"];
+  function disques(k){
+    let g="";
+    const pas=k?[8,10,11,13]:[8,10,11];
+    boucles.forEach((b,i)=>{
+      const x=128+i*264,y=154,accent=i?"#70e4d1":"#ff9c58";
+      g+='<g data-boucle="'+"AB"[i]+'">';
+      g+=rond(x,y,124,"#102831","#5d7a80",1);
+      for(let r=36;r<=84;r+=6)g+=rond(x,y,r,"none","#27444a",1.6);
+      g+=texte(x,y+19,"AB"[i],55,accent);
+      g+=texte(x,27,"0",20);
+      for(let p=0;p<24;p++){
+        const a=p*Math.PI/12,dx=Math.sin(a),dy=-Math.cos(a);
+        const cx=x+105*dx,cy=y+105*dy;
+        const oui=b[p]==="1",actif=pas.includes(p);
+        g+=rond(cx,cy,oui?8.3:5.7,oui?accent:"none",oui?accent:"#789398",oui?1:2.6,'data-pas="'+p+'" data-frappe="'+b[p]+'"');
+        if(actif)g+=rond(cx,cy,12.9,"none",blanc,3.6,'data-trou="'+p+'"');
+      }
+      g+=texte(x,y+161,k?"8 · 10 · 11 · 13":"8 · 10 · 11",23,accent);
+      g+='</g>';
+    });
+    return g;
+  }
+
+  // N et S sont les deux profils opaques de trois pixels. Les nombres sont exacts.
+  function seuil(k){
+    let g='<g font-family="Consolas,monospace">';
+    const seuil=1023+k;
+    for(let i=0;i<3;i++)g+=texte(125+144*i,43,"Pixel "+(i+1),24,i===1?couleur:blanc);
+    [[1024,1023,1285],[1023,1024,1285]].forEach((rang,i)=>{
+      const y=63+i*112,ok=rang[1]>=seuil;
+      g+=texte(21,y+59,i?"S":"N",32);
+      rang.forEach((v,j)=>{
+        const x=55+j*144;
+        const centre=j===1;
+        const fond=centre?(ok?"#d5f4d4":"#ffdbb3"):"#23394c";
+        const c=centre?"#152535":blanc;
+        g+='<g data-gris="'+v+'"><rect x="'+x+'" y="'+y+'" width="136" height="104" fill="'+fond+'"/>';
+        g+=texte(x+68,y+46,v,34,c);
+        const hex=v.toString(16).padStart(4,"0").toUpperCase();
+        g+=texte(x+68,y+83,hex.slice(0,2)+" "+hex.slice(2),23,c,"middle",400);
+        g+='</g>';
+      });
+      g+=texte(502,y+63,ok?"✓":"×",35,ok?"#d5f4d4":"#ffdbb3");
+    });
+    g+=texte(279,319,t("Valeur / octets en hexadécimal","Value / bytes in hex"),22,blanc);
+    return g+'</g>';
+  }
   function cadre(interieur,largeur=520,hauteur=334){
     const svg=document.createElementNS(ns,"svg");
     svg.setAttribute("viewBox","0 0 "+largeur+" "+hauteur);
@@ -318,7 +501,7 @@
     const chaine=h.split("/");
     const anglais=chaine[0]==="en";
     const cle=chaine[anglais?1:0];
-    const suivante=Object.hasOwn(refs,cle)?cle:"pochoir";
+    const suivante=Object.hasOwn(refs,cle)?cle:"jeu";
     if(page!==suivante)etat=0;
     en=anglais;
     page=suivante;
@@ -326,7 +509,9 @@
     const github="https://github.com/PliQuartz/"+r.depot;
     const demo="https://pliquartz.github.io/"+r.depot+"/";
     document.documentElement.lang=en?"en":"fr";
-    document.title=r.nom+" · PliQuartz";
+    const titrePage=en&&["jeu","aire","frappe","lectures","poses"].includes(page)
+      ?$(".index [data-page="+page+"] b span").dataset.en:r.nom;
+    document.title=titrePage+" · PliQuartz";
     document.body.dataset.actif=page;
     for(const el of tous("[data-en]")){
       if(!el.dataset.fr)el.dataset.fr=el.textContent;
@@ -354,35 +539,100 @@
     $("#ouvrir").href=demo+r.acces();
     $("#ouvrir span").textContent=r.action();
     $("#archive").href=github+"/releases/download/v"+r.version+"/"+r.depot+"-"+r.version+".zip";
-    $("#archive").setAttribute("aria-label",t("Télécharger le ZIP de ","Download ZIP for ")+r.nom+" "+r.version);
+    $("#archive").setAttribute("aria-label",t("Télécharger le ZIP de ","Download ZIP for ")+titrePage+" "+r.version);
     $(".condition").textContent=r.note();
-    $("#lire").href=page==="poses"?demo+r.lien:github+"/blob/v"+r.version+"/"+(page==="echo"&&en?"RESEARCH.md":page==="boite"&&en?"README.en.md":r.lien)+(page==="rattrape"&&en?"#english":page==="boite"?t("#il-manque-une-pièce","#find-the-missing-tile"):"");
+    const documentLie=page==="echo"&&en?"RESEARCH.md":page==="boite"&&en?"README.en.md":r.lien;
+    const ancre=r.suite?r.suite():page==="rattrape"&&en?"#english":page==="boite"?t("#il-manque-une-pièce","#find-the-missing-tile"):"";
+    $("#lire").href=r.fichier?demo+r.fichier():page==="poses"?demo+r.lien:github+"/blob/v"+r.version+"/"+documentLie+ancre;
     $("#lire").textContent=r.complement();
     $("#sources").href=github;
     $("#retour").href=github+"/issues";
-    $("#retour").textContent=t("Problème dans ","Report an issue with ")+r.nom;
+    $("#retour").textContent=t("Signaler un écart · ","Report an issue · ")+titrePage;
     $("#titre").textContent=r.legende();
     $("#indication").textContent=r.etiquette();
     $(".choix").setAttribute("aria-label",r.consigne());
     $(".choix").replaceChildren(...r.choix().map((libelle,i)=>{
       const b=document.createElement("button");
       b.type="button";b.textContent=libelle;
-      b.addEventListener("click",()=>dessiner(i));
+      b.addEventListener("click",()=>{dessiner(i);memoriser("essai");rejoindre(false)});
       return b;
     }));
     dessiner(etat);
     $("#essai").hidden=false;
   }
-  for(const a of tous("[data-page]")){
-    const icone=cadre(refs[a.dataset.page].icone,48,48);
-    for(const [nom,valeur] of Object.entries({fill:"none",stroke:"currentColor","stroke-linejoin":"round","stroke-width":"2.2","stroke-linecap":"round"}))
-      icone.setAttribute(nom,valeur);
-    a.querySelector(".index-art").append(icone);
+  // Une sélection amène à l'essai. « Précédent » ramène à la ligne d'origine.
+  const liens=tous(".index a[data-page]");
+  let attente="";
+  const direct=e=>!(e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey);
+  function memoriser(place){
+    try{history.replaceState({...history.state,place,selection:etat},"")}
+    catch{/* L'historique reste utilisable si son état n'est pas modifiable. */}
   }
-  $(".passer").addEventListener("click",e=>{
-    e.preventDefault();
-    $('.choix [aria-pressed="true"]').focus();
+  function rejoindre(focus){
+    const essai=$("#essai"),b=$(".choix [aria-pressed=true]");
+    if(!b||essai.hidden)return;
+    if(focus)b.focus({preventScroll:true});
+    const haut=essai.getBoundingClientRect().top,bas=$(".mesure").getBoundingClientRect().bottom;
+    const bouton=b.getBoundingClientRect();
+    if(haut>=0&&bas<=innerHeight-8&&bouton.top>=8)return;
+    const y=Math.min(bouton.top-10,Math.max(haut-8,bas+12-innerHeight));
+    if(Math.abs(y)>1)window.scrollBy({top:y,behavior:"instant"});
+  }
+  function ligne(cle){
+    const a=liens.find(el=>el.dataset.page===cle);
+    if(!a)return;
+    a.focus({preventScroll:true});
+    const b=a.getBoundingClientRect(),n=$(".index").getBoundingClientRect();
+    if(b.top<8||b.bottom>innerHeight-8||innerWidth<1120){
+      const haut=n.height+18<=innerHeight?n.top-9:b.top-innerHeight/3;
+      window.scrollBy({top:haut,behavior:"instant"});
+    }
+  }
+  for(const a of liens)a.addEventListener("click",e=>{
+    if(!direct(e))return;
+    if(a.hash===location.hash){
+      e.preventDefault();
+      rejoindre(true);
+    }else{
+      memoriser(a.dataset.page);
+      attente=a.hash;
+    }
   });
-  addEventListener("hashchange",rubrique);
+  $(".passer").addEventListener("click",e=>{
+    if(direct(e)){e.preventDefault();rejoindre(true)}
+  });
+  $(".sommaire").addEventListener("click",e=>{
+    if(direct(e)){e.preventDefault();ligne(page)}
+  });
+  for(const a of tous("#langues a"))a.addEventListener("click",e=>{
+    if(direct(e)&&a.hash!==location.hash){
+      memoriser("langue");
+      attente=a.hash;
+    }
+  });
+  function changement(){
+    const neuf=attente&&attente===location.hash;
+    attente="";
+    rubrique();
+    if(neuf){
+      memoriser("essai");
+      rejoindre(true);
+    }else{
+      const mem=history.state;
+      if(!mem)return;
+      if(Number.isInteger(mem.selection)&&mem.selection>=0&&mem.selection<refs[page].choix().length){
+        dessiner(mem.selection);
+      }
+      if(mem.place==="essai")rejoindre(true);
+      else if(mem.place==="langue")$("#langues [aria-current]").focus();
+      else if(mem.place)ligne(mem.place);
+    }
+  }
+  addEventListener("hashchange",changement);
   rubrique();
+  // Un lien direct place le dessin dans le champ, sans voler le focus.
+  const entree=performance.getEntriesByType("navigation")[0];
+  if(location.hash&&(!entree||entree.type==="navigate")&&liens.some(a=>a.hash===location.hash)){
+    requestAnimationFrame(()=>{if(!scrollY&&document.activeElement===document.body)rejoindre(false)});
+  }
 })();

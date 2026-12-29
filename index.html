@@ -8,10 +8,10 @@
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
   <title>PliQuartz · Outils et expériences</title>
-  <meta name="description" content="Un phare à tracer, une mosaïque à terminer ou une minute à rattraper. Essayez les outils et les expériences de PliQuartz, puis emportez le code.">
+  <meta name="description" content="Comparez deux îles, repérez une frappe ou recalez un atelier. Dix essais interactifs en français et en anglais avec leurs sources et leurs archives hors ligne.">
   <link rel="icon" type="image/svg+xml" href="pliquartz.svg">
-  <link rel="stylesheet" href="papier.css?v=3">
-  <script defer src="atelier.js?v=3"></script>
+  <link rel="stylesheet" href="papier.css?v=4">
+  <script defer src="atelier.js?v=4"></script>
 </head>
 <body>
   <a href="#essai" class="passer" data-en="Skip to experiment">Aller à l’essai</a>
@@ -20,51 +20,59 @@
     <span class="activite" data-en="Open tools and experiments">Outils et expériences libres</span>
     <a class="externe" href="https://github.com/PliQuartz">GitHub <span aria-hidden="true">↗</span></a>
     <nav id="langues" aria-label="Langue" data-label-en="Language">
-      <a href="#pochoir" lang="fr" hreflang="fr" aria-label="Français" aria-current="true">FR</a>
-      <a href="#en/pochoir" lang="en" hreflang="en" aria-label="English">EN</a>
+      <a href="#projets" lang="fr" hreflang="fr" aria-label="Français" aria-current="true">FR</a>
+      <a href="#english" lang="en" hreflang="en" aria-label="English">EN</a>
     </nav>
   </header>
   <main>
-    <nav class="index" aria-label="Choisir un projet" data-label-en="Choose a project">
-      <a href="https://pliquartz.github.io/pochoir/#essai" data-page="pochoir" aria-current="page">
-        <span class="index-art" aria-hidden="true"></span>
-        <span><b>Pochoir</b><small data-en="Plotting">Traceur</small></span>
-      </a>
-      <a href="https://pliquartz.github.io/fond-de-boite/" data-page="boite">
-        <span class="index-art" aria-hidden="true"></span>
-        <span><b>Fond de boîte</b><small data-en="Mosaics">Mosaïque</small></span>
-      </a>
-      <a href="https://pliquartz.github.io/les-28-poses/#pose-10" data-page="poses">
-        <span class="index-art" aria-hidden="true"></span>
-        <span><b>Les 28 poses</b><small data-en="Motion">Mouvement</small></span>
-      </a>
-      <a href="https://pliquartz.github.io/rattrape/" data-page="rattrape">
-        <span class="index-art" aria-hidden="true"></span>
-        <span><b>Rattrape</b><small data-en="Schedules">Horaires</small></span>
-      </a>
-      <a href="https://pliquartz.github.io/raccord-srt/pont.html#r4-avant" data-page="raccord">
-        <span class="index-art" aria-hidden="true"></span>
-        <span><b>Raccord SRT</b><small data-en="Subtitles">Sous-titres</small></span>
-      </a>
-      <a href="https://pliquartz.github.io/echo-seul/#blind" data-page="echo">
-        <span class="index-art" aria-hidden="true"></span>
-        <span><b>Écho seul</b><small data-en="Waves">Ondes</small></span>
-      </a>
+    <nav class="index" id="projets" tabindex="-1" aria-label="Choisir un projet" data-label-fr="Choisir un projet" data-label-en="Choose a project">
+      <section aria-labelledby="g-pochoir">
+        <h2 id="g-pochoir"><span data-fr="Outils" data-en="Tools">Outils</span><small class="indice" data-fr="Choisissez une ligne" data-en="Choose a row">Choisissez une ligne</small></h2>
+        <a href="https://pliquartz.github.io/pochoir/#essai" data-page="pochoir"><span class="index-art" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2.2" stroke-linecap="round" focusable="false"><path d="M6 40h36M13 36l5-20h12l5 20M13 16h22V9H13ZM18 9l6-6 6 6M5 24l9 1m20 0 9-1M4 30l9-1m22 0 9 1M24 9v7m0 16v4"/></svg></span><small data-fr="Traceur" data-en="Plotting">Traceur</small><b><span data-fr="Pochoir" data-en="Pochoir">Pochoir</span></b></a>
+        <a href="https://pliquartz.github.io/fond-de-boite/" data-page="boite"><span class="index-art" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2.2" stroke-linecap="round" focusable="false"><rect x="4" y="6" width="17" height="17" rx="2"/><rect x="4" y="27" width="17" height="17" rx="2"/><rect x="25" y="27" width="17" height="17" rx="2"/><path d="m27 8 15-5 5 15-15 5z"/><circle cx="12.5" cy="35.5" r="3" fill="currentColor"/></svg></span><small data-fr="Mosaïque" data-en="Mosaics">Mosaïque</small><b><span data-fr="Fond de boîte" data-en="Fond de boîte">Fond de boîte</span></b></a>
+        <a href="https://pliquartz.github.io/rattrape/" data-page="rattrape"><span class="index-art" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2.2" stroke-linecap="round" focusable="false"><path d="M11 11a18 18 0 1 1-4 20M25 6v5M25 37v5M37 24h5M25 13v11l9 6M2 16h13M1 22h10M4 28h5"/><circle cx="25" cy="24" r="2"/></svg></span><small data-fr="Horaires" data-en="Schedules">Horaires</small><b><span data-fr="Rattrape" data-en="Rattrape">Rattrape</span></b></a>
+        <a href="https://pliquartz.github.io/raccord-srt/pont.html#r4-avant" data-page="raccord"><span class="index-art" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2.2" stroke-linecap="round" focusable="false"><rect x="3" y="8" width="42" height="31" rx="4"/><path d="M4 15h40M9 26h11m4 0h15M12 32h25M10 9v6m10-6v6m9-6v6m10-6v6"/></svg></span><small data-fr="Sous-titres" data-en="Subtitles">Sous-titres</small><b><span data-fr="Raccord SRT" data-en="Raccord SRT">Raccord SRT</span></b></a>
+      </section>
+      <section aria-labelledby="g-jeu">
+        <h2 id="g-jeu"><span data-fr="Découvertes" data-en="Discoveries">Découvertes</span></h2>
+        <a href="https://pliquartz.github.io/deux-questions/" data-page="jeu"><span class="index-art" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2.2" stroke-linecap="round" focusable="false"><circle cx="24" cy="24" r="17"/><path d="M24 2v9m0 26v9M2 24h9m26 0h9M8 40l12-20L40 8 28 28Z"/><path d="m40 8-12 20-8-8Z" fill="currentColor"/></svg></span><small data-fr="Jeu de logique" data-en="Logic game">Jeu de logique</small><b><span data-fr="Le piège du 50/50" data-en="The 50/50 trap">Le piège du 50/50</span></b></a>
+        <a href="https://pliquartz.github.io/les-28-poses/#pose-10" data-page="poses"><span class="index-art" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2.2" stroke-linecap="round" focusable="false"><path d="M8 27 13 11 28 5 42 15 44 31 30 42 15 41Z M8 27 44 31 M13 11 30 42 M42 15 15 41 M28 5 15 41"/><circle cx="28" cy="5" r="3"/><circle cx="8" cy="27" r="3"/><circle cx="44" cy="31" r="3"/></svg></span><small data-fr="Mouvement" data-en="Motion">Mouvement</small><b><span data-fr="Les 28 poses" data-en="28 frames">Les 28 poses</span></b></a>
+        <a href="https://pliquartz.github.io/echo-seul/#blind" data-page="echo"><span class="index-art" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2.2" stroke-linecap="round" focusable="false"><path d="M7 28a7 7 0 0 1 0-9m6 13a13 13 0 0 0 0-17m5 22a20 20 0 0 0 0-27m6-5a27 27 0 0 1 0 37M41 16v16"/><circle cx="8" cy="24" r="2"/></svg></span><small data-fr="Ondes" data-en="Waves">Ondes</small><b><span data-fr="Écho seul" data-en="Écho seul">Écho seul</span></b></a>
+        <a href="https://pliquartz.github.io/aire-en-commun/" data-page="aire"><span class="index-art" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2.2" stroke-linecap="round" focusable="false"><circle cx="12" cy="12" r="6" fill="currentColor"/><path d="m35 4 8 8-8 8-8-8zM28 35h14m-7-7v14" stroke-width="3"/><path d="m12 27 8 14H4z" fill="currentColor"/></svg></span><small data-fr="Géométrie" data-en="Geometry">Géométrie</small><b><span data-fr="L’aire en commun" data-en="Pooling area estimates">L’aire en commun</span></b></a>
+        <a href="https://pliquartz.github.io/la-quatrieme-frappe/" data-page="frappe"><span class="index-art" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2.2" stroke-linecap="round" focusable="false"><circle cx="24" cy="24" r="3"/><path d="M16 6a20 20 0 1 0 16 0"/><circle cx="24" cy="5" r="3" fill="currentColor"/><circle cx="37.5" cy="10.5" r="3" fill="currentColor"/><circle cx="43" cy="24" r="3" fill="currentColor"/><path d="M11 24h5m8 8v5M14 14l4 4"/></svg></span><small data-fr="Rythme" data-en="Rhythm">Rythme</small><b><span data-fr="La quatrième frappe" data-en="The fourth hit">La quatrième frappe</span></b></a>
+        <a href="https://pliquartz.github.io/deux-lectures/" data-page="lectures"><span class="index-art" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2.2" stroke-linecap="round" focusable="false"><path d="M4 10h16M4 24h16M4 38h16M28 10h16M28 24h16M28 38h16M8 5H2v10h6M40 33h6v10h-6"/><circle cx="24" cy="17" r="1.4" fill="currentColor"/><circle cx="24" cy="31" r="1.4" fill="currentColor"/></svg></span><small data-fr="YAML et PNG" data-en="YAML &amp; PNG">YAML et PNG</small><b><span data-fr="Deux lectures" data-en="Read it twice">Deux lectures</span></b></a>
+      </section>
     </nav>
+    <div class="lecture">
     <noscript>
-      <p>Ouvrez directement un projet ci-dessus. Les essais interactifs nécessitent JavaScript.</p>
-      <p lang="en">Open a project above. Interactive previews need JavaScript.</p>
+      <p>Choisissez un projet dans le sommaire pour l’ouvrir directement. Les aperçus interactifs nécessitent JavaScript.</p>
+      <section lang="en" id="english">
+        <h2>Open a project directly</h2>
+        <p>Interactive previews need JavaScript.</p>
+        <ul>
+          <li><a href="https://pliquartz.github.io/pochoir/#en/essai">Plotting · Pochoir</a></li>
+          <li><a href="https://pliquartz.github.io/fond-de-boite/#en">Mosaics · Fond de boîte</a></li>
+          <li><a href="https://pliquartz.github.io/rattrape/#en">Schedules · Rattrape</a></li>
+          <li><a href="https://pliquartz.github.io/raccord-srt/pont.html#r4-avant">Subtitles · Raccord SRT (French report)</a></li>
+          <li><a href="https://pliquartz.github.io/deux-questions/#en">Logic · The 50/50 trap</a></li>
+          <li><a href="https://pliquartz.github.io/les-28-poses/#en-10">Motion · 28 frames</a></li>
+          <li><a href="https://pliquartz.github.io/echo-seul/#en-blind">Waves · Écho seul</a></li>
+          <li><a href="https://pliquartz.github.io/aire-en-commun/#en">Geometry · Pooling area estimates</a></li>
+          <li><a href="https://pliquartz.github.io/la-quatrieme-frappe/#en">Rhythm · The fourth hit</a></li>
+          <li><a href="https://pliquartz.github.io/deux-lectures/#en">YAML and PNG · Read it twice</a></li>
+        </ul>
+      </section>
     </noscript>
     <div class="double" id="essai" tabindex="-1" hidden>
       <div class="gauche">
-        <div class="rubrique"><span id="discipline"></span><span id="version"></span></div>
+        <div class="rubrique"><span id="discipline"></span><span id="version"></span><a class="sommaire" href="#projets" data-en="↑ Index">↑ Liste</a></div>
         <h1></h1>
-        <p class="question"></p>
+        <p class="question" id="consigne"></p>
       </div>
       <section class="planche" aria-labelledby="titre">
         <div class="nom-figure"><span id="titre"></span><span id="indication"></span></div>
         <div class="estampe" aria-hidden="true"></div>
-        <div class="choix" role="group"></div>
+        <div class="choix" role="group" aria-describedby="consigne"></div>
         <div class="mesure" role="status" aria-atomic="true"></div>
       </section>
       <div class="suite">
@@ -78,6 +86,7 @@
           <a id="sources" data-en="Source code">Code source</a>
         </div>
       </div>
+    </div>
     </div>
   </main>
   <footer>
