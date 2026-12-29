@@ -9,6 +9,48 @@
   const points = [[[-0.433883739118,0],[0,0],[0.270522086532,0.339223966973],[0.173973871675,0.762229334881],[-0.216941869559,0.950484433951],[-0.607857610793,0.762229334881],[-0.70440582565,0.339223966973]],[[-0.473868662473,0],[-0.04042181541,-0.019466120347],[0.165871260129,0.207995981361],[0.146405139782,0.641442828424],[-0.204614178747,0.896473291487],[-0.613470064238,0.769267128898],[-0.728899125536,0.351019318529]],[[-0.623489801859,0],[-0.200484433951,-0.096548214857],[0.138739533022,0.173973871675],[0.138739533022,0.607857610793],[-0.200484433951,0.878379697325],[-0.623489801859,0.781831482468],[-0.811744900929,0.390915741234]]];
   const couleur="var(--touche)", blanc="var(--creme)", encre="var(--panneau)";
   const refs = {
+    registre:{
+      nom:"Sous le trait", depot:"sous-le-trait", version:"1.0.0",
+      titre:()=>"Sous le trait",
+      sujet:()=>t("Relecture de registres","Transcription checks"),
+      question:()=>t("Sur les 448,5 mm de l’année, il reste 61,5 mm pour février et juin. Les deux copies donnent cette somme. Février suffit-il à les départager ?","Of the year’s 448.5 mm, February and June account for 61.5 mm. Both copies fit. Is checking February enough to tell them apart?"),
+      action:()=>t("Relire le registre","Check the register"),
+      acces:()=>t("","#en"),
+      complement:()=>t("Comment choisir une ligne","How to choose a row"),
+      lien:"CALCUL.md",
+      note:()=>t("Dans le registre, relevez le chiffre manuscrit de février. Le total permet de déduire juin. Gardez l’original pour vérifier la déduction.","In the register, record the handwritten number for February. The total gives you June. Keep the original to check that inference."),
+      legende:()=>t("Pluie · février et juin","Rain · February and June"),
+      etiquette:()=>t("Extrait","Excerpt"),
+      consigne:()=>t("Afficher une copie ou relire février","Show a copy or check February"),
+      choix:()=>[t("Copie A","Copy A"),t("Copie B","Copy B"),t("Original","Original")],
+      resultat:k=>[
+        t("A donne <b>18,6 + 42,9</b>. Les deux mois valent 61,5 mm.","A gives <b>18.6 + 42.9</b>. The two months add up to 61.5 mm."),
+        t("B donne <b>18,8 + 42,7</b>. Le même total ne départage pas les deux lectures.","B gives <b>18.8 + 42.7</b>. The same total cannot settle the difference."),
+        t("Le manuscrit porte <b>18,6</b>. Juin à 42,9 mm reste une déduction.","The original reads <b>18.6</b>. June’s 42.9 mm is still an inference.")
+      ][k],
+      rendu:pluie
+    },
+    place:{
+      nom:"Une place de plus", depot:"une-place-de-plus", version:"1.0.0",
+      titre:()=>t("Une place de plus","One character wider"),
+      sujet:()=>t("Composition à chasse fixe","Monospaced type"),
+      question:()=>t("Un mot déborde ? Coupez à la barre si le début et le tiret tiennent, jamais deux lignes de suite.","Word too long? Split at the bar if the first part and hyphen fit. Never split on two lines in a row."),
+      action:()=>t("Composer quatre titres","Set four headlines"),
+      acces:()=>t("","#en"),
+      complement:()=>t("Essai au crayon","Pencil trial"),
+      fichier:()=>t("ESSAI.txt","TRY.txt"),
+      note:()=>t("Peut-on gagner une ligne en retirant une coupure ? Essayez aussi le titre avec et sans point final.","Can removing one break save a line? Try a headline with and without a full stop, too."),
+      legende:()=>t("Le titre du lapin","A rabbit headline"),
+      etiquette:()=>t("Une case par lettre","Fixed width"),
+      consigne:()=>t("Largeur et première coupure","Width and first split"),
+      choix:()=>[t("9 cases","9 slots"),t("10 cases","10 slots"),t("Lapin entier","Keep lapin")],
+      resultat:k=>[
+        t("<b>3 lignes</b> de neuf cases. « lapin » reste entier. La deuxième ligne finit par « de- ».","<b>3 lines</b> at nine slots. “lapin” stays whole. The second line ends in “de-”."),
+        t("<b>4 lignes</b> à dix cases. « la- » tient, mais le trait interdit ensuite « pin de- ».","<b>4 lines</b> at ten slots. “la-” fits but rules out “pin de-” on the next line."),
+        t("<b>3 lignes</b> à dix cases. En gardant « lapin » entier, « de- » tient à nouveau.","<b>3 lines</b> at ten slots. Keeping “lapin” whole allows “de-” again.")
+      ][k],
+      rendu:titreLapin
+    },
     pochoir:{
       nom:"Pochoir", depot:"pochoir", version:"1.0.1",
       titre:()=>"<em>Pochoir</em>",
@@ -31,7 +73,7 @@
       rendu:decoupe
     },
     boite:{
-      nom:"Fond de boîte", depot:"fond-de-boite", version:"1.1.0",
+      nom:"Fond de boîte", depot:"fond-de-boite", version:"1.2.0",
       titre:()=>"Fond de boîte",
       sujet:()=>t("Mosaïque","Mosaic planner"),
       question:()=>t("Deux rangs sont collés. Il reste 31 pièces pour 32 cases. Un carré vert de plus suffit-il pour terminer la tulipe ?","Two rows are in place. You have 31 tiles left for 32 spaces. Is one more green tile enough to finish the tulip?"),
@@ -209,7 +251,7 @@
   function texte(x,y,s,r=20,c=blanc,ancre="middle",gras=600){
     return '<text x="'+x+'" y="'+y+'" text-anchor="'+ancre+'" fill="'+c+'" font-size="'+r+'" font-weight="'+gras+'">'+s+'</text>';
   }
-  // La tulipe de la version 1.1.0. Les deux premiers rangs sont déjà collés.
+  // La tulipe de la version 1.2.0. Les deux premiers rangs sont déjà collés.
   const rangs=["AABAABAA","AABBBBAA","AABBBAAA","AAACCACA","ACACCACA","AACCAAAA"];
   function tulipe(k){
     const col={A:"#ffe9b6",B:"#db452c",C:"#2a715b"};
@@ -457,6 +499,45 @@
   }
 
   // N et S sont les deux profils opaques de trois pixels. Les nombres sont exacts.
+  // Les deux possibilités de février et juin ont la même somme.
+  function pluie(k){
+    const decimal=n=>t(n.replace(".",","),n);
+    const a=k!==1,original=k===2,gris="#c3cee0";
+    let s='<g font-family="Consolas,monospace" data-copie="'+["A","B","original"][k]+'">';
+    for(const y of [108,204,211,296])s+=trait(28,y,492,y,gris,y===211?1:2);
+    s+=trait(206,20,206,290,gris,1)+trait(214,20,214,290,gris,2);
+    s+=texte(45,78,t("Février","February"),30,blanc,"start",400);
+    s+=texte(45,174,t("Juin","June"),30,blanc,"start",400);
+    if(original){
+      const glyphes=["M1 10C4 9 10 4 12 1L9 24M5 25L14 24","M7 12C0 7 5 1 10 1 17 1 14 9 8 12-2 17-1 25 6 25 13 25 17 18 7 12Z",t("M4 23Q5 26 1 30","M4 24 4.2 24"),"M14 2C8 0 1 12 1 19 1 27 11 27 14 18 16 10 8 8 2 16"];
+      s+='<g transform="translate(313 31) scale(1.87)" fill="none" stroke="'+couleur+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lu="18.6">';
+      glyphes.forEach((p,i)=>{s+='<path d="'+p+'" transform="translate('+[0,21,42,52][i]+' '+[1,2,0,1][i]+') rotate('+[3,-3,0,3][i]+' 8 13) skewX(-7)"/>'});
+      s+='</g>';
+    }else s+=texte(450,82,decimal(a?"18.6":"18.8"),51,couleur,"end");
+    s+=texte(450,176,decimal(a?"42.9":"42.7"),51,blanc,"end");
+    if(original)s+=texte(267,168,t("déduit","inferred"),20,gris);
+    s+=texte(45,271,t("Somme","Sum"),30,blanc,"start",400);
+    s+=texte(450,271,decimal("61.5"),48,blanc,"end");
+    return s+'</g>';
+  }
+  function titreLapin(k){
+    const colonnes=k===0?9:10, largeur=35, x0=(520-largeur*colonnes)/2;
+    const lignes=k===1?["Chaque la-","pin","devient","roi"]:["Chaque","lapin de-","vient roi"];
+    let s='<g font-family="Consolas,monospace" data-largeur="'+colonnes+'">';
+    s+=texte(260,37,k===2?"Chaque lapin de|vient roi":"Chaque la|pin de|vient roi",26,blanc);
+    s+=trait(x0,81,520-x0,81,couleur,2)+trait(520-x0,81,520-x0,314,couleur,2);
+    for(let i=0;i<=colonnes;i++){
+      const x=x0+i*largeur;
+      s+=trait(x,(i===0||i===colonnes)?60:70,x,81,couleur,2);
+    }
+    for(const [i,ligne] of lignes.entries()){
+      const y=132+i*56;
+      s+='<g data-ligne="'+ligne+'">';
+      [...ligne].forEach((lettre,j)=>{s+=texte(x0+(j+.5)*largeur,y,lettre,46,lettre==="-"?couleur:blanc)});
+      s+='</g>';
+    }
+    return s+'</g>';
+  }
   function seuil(k){
     let g='<g font-family="Consolas,monospace">';
     const seuil=1023+k;
@@ -509,7 +590,7 @@
     const github="https://github.com/PliQuartz/"+r.depot;
     const demo="https://pliquartz.github.io/"+r.depot+"/";
     document.documentElement.lang=en?"en":"fr";
-    const titrePage=en&&["jeu","aire","frappe","lectures","poses"].includes(page)
+    const titrePage=en&&["jeu","aire","frappe","lectures","poses","place"].includes(page)
       ?$(".index [data-page="+page+"] b span").dataset.en:r.nom;
     document.title=titrePage+" · PliQuartz";
     document.body.dataset.actif=page;
