@@ -9,16 +9,38 @@
   const points = [[[-0.433883739118,0],[0,0],[0.270522086532,0.339223966973],[0.173973871675,0.762229334881],[-0.216941869559,0.950484433951],[-0.607857610793,0.762229334881],[-0.70440582565,0.339223966973]],[[-0.473868662473,0],[-0.04042181541,-0.019466120347],[0.165871260129,0.207995981361],[0.146405139782,0.641442828424],[-0.204614178747,0.896473291487],[-0.613470064238,0.769267128898],[-0.728899125536,0.351019318529]],[[-0.623489801859,0],[-0.200484433951,-0.096548214857],[0.138739533022,0.173973871675],[0.138739533022,0.607857610793],[-0.200484433951,0.878379697325],[-0.623489801859,0.781831482468],[-0.811744900929,0.390915741234]]];
   const couleur="var(--touche)", blanc="var(--creme)", encre="var(--panneau)";
   const refs = {
+    pochoir:{
+      nom:"Pochoir", depot:"pochoir", version:"1.0.1",
+      titre:()=>"<em>Pochoir</em>",
+      sujet:()=>t("Dessin au traceur","Pen plotting"),
+      question:()=>t("Un même trait traverse deux cadres. Le traceur doit-il lever le stylo au milieu ? Essayez les deux règles de découpe SVG.","One stroke crosses two outlines. Should the pen lift in the middle? Try both SVG clipping rules."),
+      action:()=>t("Essayer sur le phare","Try the lighthouse"),
+      acces:()=>t("#essai","#en/essai"),
+      complement:()=>t("Découper un SVG","Trim an SVG"),
+      lien:"README.md",
+      note:()=>t("Choisissez « Direct » puis « Pochoir ». Les hachures quittent le faisceau. Python 3.12 ou 3.13 pour traiter vos fichiers.","Select Direct, then Pochoir. The hatch lines disappear from the beam. Use Python 3.12 or 3.13 for your own files."),
+      legende:()=>t("Le trait du milieu","The middle stroke"),
+      etiquette:()=>t("Papier 120 mm","120 mm sheet"),
+      consigne:()=>t("Découpe du trait","Stroke clipping"),
+      choix:()=>[t("Direct","Direct"),"evenodd","nonzero"],
+      resultat:k=>[
+        t("Sans découpe, le trait court de 4 à 116 mm. Longueur <b>112 mm</b>.","The untrimmed stroke runs from 4 to 116 mm. Length <b>112 mm</b>."),
+        t("Deux traits de 32 mm séparés par <b>32 mm</b> de blanc.","Two 32 mm strokes with a <b>32 mm</b> gap."),
+        t("Un seul trait de <b>96 mm</b>. Les deux contours tournent dans le même sens.","One <b>96 mm</b> stroke. The two outlines run in the same direction.")
+      ][k],
+      icone:'<path d="M6 40h36M13 36l5-20h12l5 20M13 16h22V9H13ZM18 9l6-6 6 6M5 24l9 1m20 0 9-1M4 30l9-1m22 0 9 1M24 9v7m0 16v4"/>',
+      rendu:decoupe
+    },
     boite:{
-      nom:"Fond de boîte", depot:"fond-de-boite", version:"1.0.0",
+      nom:"Fond de boîte", depot:"fond-de-boite", version:"1.1.0",
       titre:()=>t("Fond de <em>boîte</em>","<em>Fond de boîte</em>"),
       sujet:()=>t("Mosaïque","Mosaic planner"),
       question:()=>t("Deux rangs sont collés. Il reste 31 pièces pour 32 cases. Un carré vert de plus suffit-il pour terminer la tulipe ?","Two rows are in place. You have 31 tiles left for 32 spaces. Is one more green tile enough to finish the tulip?"),
       action:()=>t("Ouvrir l’atelier","Open the workshop"),
-      acces:()=>"",
-      complement:()=>t("Reprendre la tulipe","Steps in English"),
+      acces:()=>t("","#en"),
+      complement:()=>t("Reprendre la tulipe","Find the missing tile"),
       lien:"README.md",
-      note:()=>t("Dans Exemples, choisissez La tulipe. Le point marque une pièce rouge déjà comptée parmi les trois B du pot.","French controls. Choose Exemples → La tulipe. The dotted tile is one of the three red tiles in your stock."),
+      note:()=>t("Dans Exemples, choisissez La tulipe. Le point marque une pièce rouge déjà comptée parmi les trois B du pot.","Under Examples, choose The tulip. The marked tile is one of the three red tiles in your stock."),
       legende:()=>t("La tulipe","The tulip"),
       etiquette:()=>t("8 × 6 cases","8 × 6 tiles"),
       consigne:()=>t("Étape de la mosaïque","Mosaic stage"),
@@ -32,7 +54,7 @@
       rendu:tulipe
     },
     poses:{
-      nom:"Les 28 poses", depot:"les-28-poses", version:"1.0.0",
+      nom:"Les 28 poses", depot:"les-28-poses", version:"1.0.1",
       titre:()=>t("Les <em>28</em> poses","<em>28</em> frames"),
       sujet:()=>t("Géométrie","Geometry"),
       question:()=>t("Sur les photos 10 et 11, AB et BC ont la même longueur. Et à mi‑temps entre les deux prises ?","AB and BC are equal in frames 10 and 11. Are they still equal halfway in time?"),
@@ -50,7 +72,7 @@
       rendu:plaque
     },
     rattrape:{
-      nom:"Rattrape", depot:"rattrape", version:"1.2.0",
+      nom:"Rattrape", depot:"rattrape", version:"1.2.1",
       titre:()=>"Rattrape",
       sujet:()=>t("Atelier","Workshop"),
       question:()=>t("Tour de table, puis croquis. En gardant cet ordre, à quelle heure pouvez-vous reprendre au plus tard avant la visio de 09:30 ?","Introductions first, then sketching. Keeping that order, how late can you restart and still make the 09:30 call?"),
@@ -72,33 +94,33 @@
       rendu:horaire
     },
     raccord:{
-      nom:"Raccord SRT", depot:"raccord-srt", version:"1.0.0",
+      nom:"Raccord SRT", depot:"raccord-srt", version:"1.1.0",
       titre:()=>"Raccord <em>SRT</em>",
       sujet:()=>t("Sous-titres","Subtitles"),
-      question:()=>t("Douze sous-titres commencent 1,8 seconde plus tard. Une lettre et une fin de réplique ont aussi changé. Où ?","Twelve subtitles now start 1.8 seconds later. A letter and an end time have also changed. Where?"),
-      action:()=>t("Ouvrir le rapport","Read the report"),
-      acces:()=>"",
+      question:()=>t("Deux sous-titres apparaissent à la même seconde. Leurs numéros changent au montage. La cloche sonne-t-elle plus longtemps ?","Two captions start at the same second. Their numbers switch after an edit. Does the bell ring any longer?"),
+      action:()=>t("Suivre la cloche","Follow the bell"),
+      acces:()=>"pont.html#r4-avant",
       complement:()=>t("Comparer deux fichiers","Compare two files"),
       lien:"README.md",
-      note:()=>t("Rapport d’exemple lisible sur téléphone. Pour vos propres fichiers, utilisez Python 3.10 ou plus récent.","Read the French report on a phone. To compare your own files locally, use Python 3.10 or later."),
-      legende:()=>t("Une place à bord","A seat on board"),
-      etiquette:()=>t("Extrait SRT","SRT sample"),
-      consigne:()=>t("Repère du rapport","Cue in the report"),
-      choix:()=>[t("Repère 4","Cue 4"),t("Repère 9","Cue 9")],
-      resultat:k=>k===0?t("Un accent apparaît dans « <b>à</b> bord ».","An accent appears in “<b>à</b> bord”."):t("Le sous-titre reste affiché <b>320 ms</b> de plus.","The subtitle stays on screen for <b>320 ms</b> longer."),
+      note:()=>t("Au n° 4, suivez « Voir le n° 5 (après) ». Tab puis Entrée pour revenir. Gardez vos propres rapports privés, ils contiennent les dialogues.","In the French report, follow “Voir le n° 5 (après)” at cue 4. Press Tab then Enter to return. Your own reports include the full dialogue. Keep them private."),
+      legende:()=>t("Le pont","The bridge"),
+      etiquette:()=>t("Avant / Après","Before / After"),
+      consigne:()=>t("Comment comparer les répliques","How to match captions"),
+      choix:()=>[t("Même numéro","Same number"),t("Même texte","Same text")],
+      resultat:k=>k===0?t("Le panneau finit <b>600 ms</b> après la cloche. Deux textes différents.","The sign ends <b>600 ms</b> after the bell. Two different captions."):t("La cloche passe du 4 au 5. Sa durée reste de <b>1,4 s</b>.","The bell moves from cue 4 to 5. It still lasts <b>1.4 s</b>."),
       icone:'<rect x="3" y="8" width="42" height="31" rx="4"/><path d="M4 15h40M9 26h11m4 0h15M12 32h25M10 9v6m10-6v6m9-6v6m10-6v6"/>',
       rendu:rapport
     },
     echo:{
-      nom:"Écho seul", depot:"echo-seul", version:"1.0.0",
+      nom:"Écho seul", depot:"echo-seul", version:"1.1.0",
       titre:()=>"Écho <em>seul</em>",
       sujet:()=>t("Simulation","Simulation"),
       question:()=>t("Un capteur rejoue l’écho d’un choc. Les obstacles dans la cuve l’aident-ils à retrouver le point de départ ?","One sensor plays back the echo of an impact. Do the obstacles in the tank help locate its source?"),
       action:()=>t("Comparer les cuves","Compare the tanks"),
-      acces:()=>"#blind",
+      acces:()=>t("#blind","#en-blind"),
       complement:()=>t("Refaire le calcul","Reproduce the result"),
       lien:"PROTOCOLE.md",
-      note:()=>t("Simulation silencieuse. Dans l’expérience, gardez (13, 51) et rejouez avec les disques, puis choisissez « Vide ».","Silent simulation in French. Keep (13, 51), select “Rejouer avec les disques”, then “Vide”."),
+      note:()=>t("Simulation silencieuse. Dans l’expérience, gardez (13, 51) et rejouez avec les disques, puis choisissez « Vide ».","Keep (13, 51), select “Replay with discs”, then “Empty”. The simulation is silent."),
       legende:()=>t("Choc en (13, 51)","Impact at (13, 51)"),
       etiquette:()=>t("480 pas","480 steps"),
       consigne:()=>t("Contenu de la cuve","Tank contents"),
@@ -120,7 +142,7 @@
   function texte(x,y,s,r=20,c=blanc,ancre="middle",gras=600){
     return '<text x="'+x+'" y="'+y+'" text-anchor="'+ancre+'" fill="'+c+'" font-size="'+r+'" font-weight="'+gras+'">'+s+'</text>';
   }
-  // La tulipe de la version 1.0.0. Les deux premiers rangs sont déjà collés.
+  // La tulipe de la version 1.1.0. Les deux premiers rangs sont déjà collés.
   const rangs=["AABAABAA","AABBBBAA","AABBBAAA","AAACCACA","ACACCACA","AACCAAAA"];
   function tulipe(k){
     const col={A:"#ffe9b6",B:"#db452c",C:"#2a715b"};
@@ -215,25 +237,43 @@
     return s;
   }
 
+  // Deux contours de même sens et la ligne des exemples reserve.svg et plein.svg.
+  function decoupe(k){
+    const X=x=>20+x*4, y=152;
+    const intervalles=[[[4,116]],[[12,44],[76,108]],[[12,108]]][k];
+    let s='<defs><pattern id="hachures" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(23)"><path d="M0 0V11" stroke="'+blanc+'" opacity=".24" stroke-width="3"/></pattern></defs>';
+    const contours="M68 24 H452 V280 H68 Z M196 88 H324 V216 H196 Z";
+    s+='<path d="'+contours+'" fill="url(#hachures)" fill-rule="'+(k===2?"nonzero":"evenodd")+'" stroke="'+blanc+'" stroke-dasharray="5 4" stroke-width="1.6"/>';
+    for (const [g,d] of [[68,452],[196,324]]){
+      const haut=g===68?24:88;
+      s+='<path d="M'+((g+d)/2-8)+' '+(haut-6)+'l14 6 -14 6" stroke="'+blanc+'" stroke-width="3" fill="none"/>';
+    }
+    s+=trait(X(4),y,X(116),y,blanc,2,'stroke-dasharray="3 6" opacity=".5"');
+    for(const [a,b] of intervalles){
+      s+=trait(X(a),y,X(b),y,couleur,8);
+      for (const x of [a,b]) {
+        s+=rond(X(x),y,7.5,couleur,encre,2)+texte(X(x),y+37,String(x),21,couleur);
+      }
+    }
+    for(let j=0;j<=120;j+=4)s+=trait(X(j),300,X(j),j%20?306:314,blanc,j%20?1:2);
+    for(let j=0;j<=120;j+=20)s+=texte(X(j),332,String(j),18,blanc);
+    return s;
+  }
   function rapport(k){
-    // Rapport livré, repères 4 et 9. Les deux lignes sont des extraits fictifs.
+    // Les repères 4 et 5 commencent ensemble. Seul le numéro de la cloche change.
     let s="";
     for(let i=0;i<2;i++){
       const y=i*151+22;
       s+='<rect x="16" y="'+y+'" width="488" height="138" rx="3" fill="#121c3d" fill-opacity=".82"/>';
-      for(let j=0;j<19;j++){
-        for(const bord of [6,124])s+='<rect x="'+(27+25.3*j)+'" y="'+(y+bord)+'" width="11" height="7" rx="1" fill="#b8c7eb" opacity=".55"/>';
-      }
-      s+=texte(35,y+48,i?t("APRÈS","AFTER"):t("AVANT","BEFORE"),17,blanc,"start");
-      const temps=k?["25,000 → 27,300","26,800 → 29,420"]:["10,000 → 12,500","11,800 → 14,300"];
-      s+=texte(481,y+49,temps[i]+" s",21,i&&k?couleur:blanc,"end");
-      let extrait="Gardez la lampe allumée.";
-      if(!k)extrait='Il reste une place <tspan fill="'+couleur+'" text-decoration="underline">'+(i?"à":"a")+'</tspan> bord.';
-      s+=texte(260,y+96,extrait,28,blanc);
+      for(let j=0;j<19;j++)for(const bord of [6,124])
+        s+='<rect x="'+(27+25.3*j)+'" y="'+(y+bord)+'" width="11" height="7" rx="1" fill="#b8c7eb" opacity=".55"/>';
+      const panneau=i===1&&!k;
+      s+=texte(36,y+49,(i?t("APRÈS","AFTER"):t("AVANT","BEFORE"))+"   "+(4+i*k),20,i?couleur:blanc,"start");
+      s+=texte(481,y+49,(en?"8.000 → ":"8,000 → ")+(panneau?t("10,000","10.000"):t("9,400","9.400"))+" s",21,panneau?couleur:blanc,"end");
+      s+=texte(260,y+98,panneau?"PONT LEVÉ":"[La cloche tinte]",31,panneau?couleur:blanc);
     }
     return s;
   }
-
   function cuve(k){
     // zone.csv, ligne 13,51. Le cadre respecte les dimensions 121 × 85 de la grille.
     const x=u=>53+3.45*u,y=v=>14+3.45*v;
@@ -278,7 +318,7 @@
     const chaine=h.split("/");
     const anglais=chaine[0]==="en";
     const cle=chaine[anglais?1:0];
-    const suivante=Object.hasOwn(refs,cle)?cle:($("[data-page=boite]")?"boite":"poses");
+    const suivante=Object.hasOwn(refs,cle)?cle:"pochoir";
     if(page!==suivante)etat=0;
     en=anglais;
     page=suivante;
@@ -316,10 +356,11 @@
     $("#archive").href=github+"/releases/download/v"+r.version+"/"+r.depot+"-"+r.version+".zip";
     $("#archive").setAttribute("aria-label",t("Télécharger le ZIP de ","Download ZIP for ")+r.nom+" "+r.version);
     $(".condition").textContent=r.note();
-    $("#lire").href=page==="poses"?demo+r.lien:github+"/blob/v"+r.version+"/"+r.lien+(page==="rattrape"&&en?"#english":page==="boite"?t("#il-manque-une-pièce","#finish-the-tulip"):"");
+    $("#lire").href=page==="poses"?demo+r.lien:github+"/blob/v"+r.version+"/"+(page==="echo"&&en?"RESEARCH.md":page==="boite"&&en?"README.en.md":r.lien)+(page==="rattrape"&&en?"#english":page==="boite"?t("#il-manque-une-pièce","#find-the-missing-tile"):"");
     $("#lire").textContent=r.complement();
     $("#sources").href=github;
     $("#retour").href=github+"/issues";
+    $("#retour").textContent=t("Problème dans ","Report an issue with ")+r.nom;
     $("#titre").textContent=r.legende();
     $("#indication").textContent=r.etiquette();
     $(".choix").setAttribute("aria-label",r.consigne());

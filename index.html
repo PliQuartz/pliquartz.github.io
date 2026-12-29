@@ -8,10 +8,10 @@
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
   <title>PliQuartz · Outils et expériences</title>
-  <meta name="description" content="Une mosaïque à terminer, un horaire à recaler ou une photo manquante. Essayez les outils et les expériences de PliQuartz, puis emportez le code.">
+  <meta name="description" content="Un phare à tracer, une mosaïque à terminer ou une minute à rattraper. Essayez les outils et les expériences de PliQuartz, puis emportez le code.">
   <link rel="icon" type="image/svg+xml" href="pliquartz.svg">
-  <link rel="stylesheet" href="papier.css?v=2">
-  <script defer src="atelier.js?v=2"></script>
+  <link rel="stylesheet" href="papier.css?v=3">
+  <script defer src="atelier.js?v=3"></script>
 </head>
 <body>
   <a href="#essai" class="passer" data-en="Skip to experiment">Aller à l’essai</a>
@@ -20,13 +20,17 @@
     <span class="activite" data-en="Open tools and experiments">Outils et expériences libres</span>
     <a class="externe" href="https://github.com/PliQuartz">GitHub <span aria-hidden="true">↗</span></a>
     <nav id="langues" aria-label="Langue" data-label-en="Language">
-      <a href="#boite" lang="fr" hreflang="fr" aria-label="Français" aria-current="true">FR</a>
-      <a href="#en/boite" lang="en" hreflang="en" aria-label="English">EN</a>
+      <a href="#pochoir" lang="fr" hreflang="fr" aria-label="Français" aria-current="true">FR</a>
+      <a href="#en/pochoir" lang="en" hreflang="en" aria-label="English">EN</a>
     </nav>
   </header>
   <main>
     <nav class="index" aria-label="Choisir un projet" data-label-en="Choose a project">
-      <a href="https://pliquartz.github.io/fond-de-boite/" data-page="boite" aria-current="page">
+      <a href="https://pliquartz.github.io/pochoir/#essai" data-page="pochoir" aria-current="page">
+        <span class="index-art" aria-hidden="true"></span>
+        <span><b>Pochoir</b><small data-en="Plotting">Traceur</small></span>
+      </a>
+      <a href="https://pliquartz.github.io/fond-de-boite/" data-page="boite">
         <span class="index-art" aria-hidden="true"></span>
         <span><b>Fond de boîte</b><small data-en="Mosaics">Mosaïque</small></span>
       </a>
@@ -38,7 +42,7 @@
         <span class="index-art" aria-hidden="true"></span>
         <span><b>Rattrape</b><small data-en="Schedules">Horaires</small></span>
       </a>
-      <a href="https://pliquartz.github.io/raccord-srt/" data-page="raccord">
+      <a href="https://pliquartz.github.io/raccord-srt/pont.html#r4-avant" data-page="raccord">
         <span class="index-art" aria-hidden="true"></span>
         <span><b>Raccord SRT</b><small data-en="Subtitles">Sous-titres</small></span>
       </a>
@@ -77,7 +81,7 @@
     </div>
   </main>
   <footer>
-    <p data-en="Try it here. Keep the ZIP for offline use.">Essayez ici. Gardez le ZIP pour continuer hors ligne.</p>
+    <p><a href="https://github.com/PliQuartz/pliquartz.github.io/issues" id="apercu" data-en="Report a preview issue">Problème dans l’aperçu</a><span data-en=" · Name the button and the result. No attachments."> · Indiquez le bouton et le résultat. Sans pièce jointe.</span></p>
     <p class="pied"><a id="retour" href="https://github.com/PliQuartz" data-en="Report a problem">Signaler un problème</a><a href="https://github.com/PliQuartz/pliquartz.github.io/blob/main/LICENSE" data-en="MIT licence">Licence MIT</a></p>
   </footer>
 </body>

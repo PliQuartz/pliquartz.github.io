@@ -18,7 +18,7 @@ header a{min-height:44px;text-decoration:none}
 .externe span,.ouvrir span+span{font-family:Arial,sans-serif;font-size:1.15em}
 #langues a{font-size:.91rem;min-width:42px;justify-content:center;font-weight:600}
 #langues [aria-current]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
-.index{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-bottom:1px solid var(--trait)}
+.index{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-bottom:1px solid var(--trait)}
 .index a{gap:clamp(8px,.9vw,14px);position:relative;padding:22px 0;text-decoration:none}
 .index a+a{padding-left:clamp(9px,1.38vw,24px)}
 .index a+a:before{content:"";height:38%;border-left:1px solid var(--trait);position:absolute;left:0}
@@ -32,6 +32,8 @@ header a{min-height:44px;text-decoration:none}
 [data-page=echo]{--ton:#783456}
 .index b{display:block;font-size:clamp(16px,1.5vw,22px);font-weight:650;letter-spacing:-.035em}
 .index small{display:block;color:var(--sourd);font-size:15px}
+[data-actif=pochoir]{--panneau:#133f50;--touche:#ffc657;--ton:#13576a}
+[data-actif=pochoir] h1 em{color:var(--encre)}
 [data-actif=boite]{--panneau:#123539;--touche:#ffcc7d;--ton:#a73e1f}
 [data-actif=boite] h1{font-size:clamp(49px,5.74vw,82px)}
 [data-actif=poses]{--panneau:#034c48;--touche:#ffbe69;--ton:#026358}
@@ -58,6 +60,7 @@ h1 em{color:var(--ton);font-weight:400}
 .nom-figure{justify-content:space-between;gap:10px;text-transform:uppercase}
 #indication{opacity:.82;text-align:right;letter-spacing:.03em}
 .estampe{margin:2px auto;max-width:530px}
+[data-actif=pochoir] .estampe{margin-bottom:12px}
 .estampe svg{width:100%;height:auto;display:block;overflow:hidden}
 [data-actif=poses] .estampe svg{mask-image:linear-gradient(to bottom,transparent,#000 5%,#000 89%,transparent)}
 .choix{justify-content:center;gap:4px;position:relative}
@@ -80,8 +83,8 @@ footer{justify-content:space-between;gap:10px 32px;padding:22px 0 32px;border-to
  h1{margin:20px 0}.liens{margin-top:10px}.actions{margin-top:25px}footer{padding-block:12px}
 }
 @media(min-width:960px) and (max-height:660px){
- header{padding-block:9px}.index a{padding-block:12px}.double{padding-block:18px}
- .planche{padding-block:13px 8px}footer{padding-block:5px}
+ header{padding-block:8px}.index a{padding-block:9px}.double{padding-block:12px}
+ .planche{padding-block:13px 8px}footer{padding-block:5px}h1{margin-block:15px}.actions{margin-top:22px}
 }
 @media(max-width:1050px){
  .index-art{width:38px}.index small{font-size:14px}.index a+a{padding-left:14px}
@@ -107,9 +110,6 @@ footer{justify-content:space-between;gap:10px 32px;padding:22px 0 32px;border-to
  .index{grid-template-columns:1fr 1fr;gap:0 10px}.index a,.index a+a{padding:8px 0;min-height:54px;gap:8px}
  .index-art{display:block;width:31px}.index b{font-size:16px}.index small{display:block;font-size:13px;line-height:1.12}
  .index a[aria-current]:after{height:3px;bottom:0}
- .index a:first-child{grid-column:1/-1;border-bottom:1px solid var(--trait);min-height:46px}
- .index a:first-child>span+span{display:flex;align-items:baseline;gap:12px}
- .index a:first-child[aria-current]:after{bottom:-1px}
  [data-actif=boite] h1{font-size:clamp(40px,11.1vw,65px)}
  [data-actif=boite] .choix button{padding-inline:3px}
 
@@ -131,4 +131,28 @@ footer{justify-content:space-between;gap:10px 32px;padding:22px 0 32px;border-to
 @media(forced-colors:active){
  .index a[aria-current],.choix [aria-pressed=true]{outline:3px solid currentColor;outline-offset:-3px}
  .planche{border:1px solid CanvasText}.estampe svg{forced-color-adjust:none;background:#174749;color:white;--touche:#ffd385;--panneau:#174749}
+}
+
+@media(min-width:601px) and (max-width:810px){
+ .index{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 12px}
+ .index a,.index a+a{padding:9px 0;gap:8px}
+ .index-art{display:block;width:31px}
+}
+@media(min-width:811px) and (max-width:1149px){
+ .index a,.index a+a{padding-inline:8px;justify-content:center}
+ .index-art{display:none}.index b{font-size:16px}
+}
+@media(min-width:1150px) and (max-width:1320px){
+ .index a,.index a+a{padding-left:10px;gap:7px}
+ .index-art{width:32px}
+ .index b{font-size:17px}
+}
+@media(max-width:600px){
+ .index a,.index a+a{gap:6px}
+ .index-art{width:26px}
+ .index b{font-size:clamp(14px,4.1vw,16px)}
+ .pied{flex-wrap:wrap;gap:0 1rem}
+}
+@media(max-width:382px){
+ [data-actif=pochoir] .choix button{font-size:12px;padding-inline:2px}
 }

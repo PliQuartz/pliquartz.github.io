@@ -1,29 +1,30 @@
 # PliQuartz
 
-[**Essayer les cinq projets**](https://pliquartz.github.io/) · [**Try the five projects**](https://pliquartz.github.io/#en/boite)
+[**Essayer les six projets**](https://pliquartz.github.io/) · [**Try all six projects**](https://pliquartz.github.io/#en/pochoir)
 
-Une mosaïque inachevée, une minute de retard, une fin de sous-titre, la trace d’un choc et un mouvement entre deux images. Choisissez une expérience, changez une valeur, puis ouvrez le projet complet pour vérifier le résultat.
+Un trait traverse deux cadres. Le stylo doit-il se lever au milieu du dessin ? Passez de **Direct** à **evenodd** puis à **nonzero**. Le même fichier, à une règle près, produit deux traits courts ou un seul trait long.
 
-Five small interactive previews, each tied to a worked example. Pick a project, change one value, then open the full version to check the result.
+One stroke crosses two outlines. Should the pen lift halfway across? Switch from **Direct** to **evenodd**, then **nonzero**. Only the clipping rule changes between the last two examples. Compare the gap with the result in Pochoir.
 
-| Essai · Preview | Point de comparaison · Check | Sources |
+| Essai · Preview | À vérifier · Check | Source |
 |---|---|---|
-| [Fond de boîte](https://pliquartz.github.io/#boite) · [English](https://pliquartz.github.io/#en/boite) | La tulipe, 8 puis 9 pièces C et pose du rang 3 · Resume a mosaic | [tulipe.json](https://github.com/PliQuartz/fond-de-boite/blob/v1.0.0/exemples/tulipe.json) |
-| [Les 28 poses](https://pliquartz.github.io/#poses) · [English](https://pliquartz.github.io/#en/poses) | AB et BC entre les poses 10 et 11 · Side lengths between frames | [mesures.csv](https://github.com/PliQuartz/les-28-poses/blob/v1.0.0/mesures.csv) |
-| [Rattrape](https://pliquartz.github.io/#rattrape) · [English](https://pliquartz.github.io/#en/rattrape) | Dessin, de 09:12 à 09:16, ordre inchangé · Same workshop order | [Drawing](https://github.com/PliQuartz/rattrape/tree/v1.2.0) |
-| [Raccord SRT](https://pliquartz.github.io/#raccord) · [English](https://pliquartz.github.io/#en/raccord) | Décalage commun de 1,8 s · Cues 4 and 9 after a 1.8 s shift | [rapport.html](https://github.com/PliQuartz/raccord-srt/blob/v1.0.0/rapport.html) |
-| [Écho seul](https://pliquartz.github.io/#echo) · [English](https://pliquartz.github.io/#en/echo) | Choc au point (13, 51), 480 pas · Peak location in two tanks | [zone.csv](https://github.com/PliQuartz/echo-seul/blob/v1.0.0/donnees/zone.csv) |
+| [Pochoir](https://pliquartz.github.io/#pochoir) · [English](https://pliquartz.github.io/#en/pochoir) | De 44 à 76 mm, le stylo se lève-t-il ? · A 32 mm gap or one continuous line? | [evenodd](https://github.com/PliQuartz/pochoir/blob/v1.0.1/exemples/reserve.svg) · [nonzero](https://github.com/PliQuartz/pochoir/blob/v1.0.1/exemples/plein.svg) |
+| [Fond de boîte](https://pliquartz.github.io/#boite) · [English](https://pliquartz.github.io/#en/boite) | Le rang 3 de la tulipe avec 9 pièces vertes · The next row with 9 green tiles | [tulipe.json](https://github.com/PliQuartz/fond-de-boite/blob/v1.1.0/exemples/tulipe.json) |
+| [Les 28 poses](https://pliquartz.github.io/#poses) · [English](https://pliquartz.github.io/#en/poses) | Longueurs AB et BC entre les poses 10 et 11 · Side lengths between frames | [mesures.csv](https://github.com/PliQuartz/les-28-poses/blob/v1.0.1/mesures.csv) |
+| [Rattrape](https://pliquartz.github.io/#rattrape) · [English](https://pliquartz.github.io/#en/rattrape) | Le dernier départ possible avant la visio de 09:30 · Latest restart without moving the call | [Dessin · Drawing](https://github.com/PliQuartz/rattrape/blob/v1.2.1/exemples.js) |
+| [Raccord SRT](https://pliquartz.github.io/#raccord) · [English](https://pliquartz.github.io/#en/raccord) | La durée de la cloche entre les repères 4 et 5 · How long does the bell ring after the edit? | [pont.html](https://pliquartz.github.io/raccord-srt/pont.html#r4-avant) |
+| [Écho seul](https://pliquartz.github.io/#echo) · [English](https://pliquartz.github.io/#en/echo) | Où revient le choc en (13, 51) ? · Peak location after 480 steps in each tank | [zone.csv](https://github.com/PliQuartz/echo-seul/blob/v1.1.0/donnees/zone.csv) |
 
 ## Hors ligne · Offline
 
-Téléchargez les sources et ouvrez `index.html`. Les cinq aperçus fonctionnent avec JavaScript sans bibliothèque, compte ni connexion. Les liens vers les expériences complètes et leurs ZIP nécessitent une connexion. Les coordonnées du polygone sont extraites de la loi `cam` aux pas 1800, 1900 et 2000. Les quatre autres exemples utilisent les valeurs des versions indiquées.
+Téléchargez les sources du site et ouvrez `index.html`. Les six aperçus utilisent JavaScript et fonctionnent hors ligne. Les liens vers les projets, les versions et les ZIP nécessitent une connexion. Les dessins reprennent les valeurs des exemples indiqués. Le polygone utilise les pas 1800, 1900 et 2000 de la loi `cam`.
 
-Download the sources and open `index.html`. The previews need JavaScript and work offline without a build step. Online links lead to the complete projects and their ZIP files. The polygon uses samples 1800, 1900 and 2000 from the `cam` data. The other four examples use values from the linked releases.
+Download the site sources and open `index.html`. The six previews use JavaScript and run offline without a build step. Links to the projects, releases and ZIP files require a connection. Each drawing uses values from the example in the table. The polygon uses samples 1800, 1900 and 2000 from the `cam` data.
 
 ## Vérifier · Check
 
-Dans la tulipe, passez de 8 à 9 pièces vertes. Le rang 3 indique AABBBAAA. Dans Les 28 poses, passez en anglais à mi-temps. BC doit toujours mesurer 70,77. Avec le clavier, le premier lien mène directement aux commandes de l’essai. Si vous constatez un écart, [indiquez le projet, la langue et le bouton](https://github.com/PliQuartz/pliquartz.github.io/issues). Gardez vos fichiers personnels sur votre appareil.
+Le premier lien au clavier mène aux commandes de l’essai. Dans **Raccord SRT**, passez à **Même texte**, puis en anglais. La cloche doit toujours durer 1,4 s. [Signalez un écart](https://github.com/PliQuartz/pliquartz.github.io/issues) en précisant l’essai, la langue et la commande. Gardez vos fichiers et vos captures privés.
 
-Select 9 green tiles in the tulip preview. Row 3 should read AABBBAAA. In 28 frames, switch to French halfway between the two frames. BC should still read 70.77, written as 70,77. The first keyboard link jumps to the preview controls. To [report a problem](https://github.com/PliQuartz/pliquartz.github.io/issues), include the project, language and button name. Leave private files out of reports.
+The first keyboard link jumps to the preview controls. In **Raccord SRT**, choose **Same text**, then switch to French. The bell should still last 1.4 seconds. To [report a mismatch](https://github.com/PliQuartz/pliquartz.github.io/issues), give the preview, language and control you used. Leave private files and screenshots out of reports.
 
 PliQuartz · [MIT](LICENSE)
